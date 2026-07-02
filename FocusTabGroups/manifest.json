@@ -1,0 +1,43 @@
+{
+  "manifest_version": 3,
+  "name": "Focus Tab Groups",
+  "version": "1.1.45",
+  "description": "Automatically highlights and organizes your active workspace into tab groups to remove visual chaos.",
+  "minimum_chrome_version": "121",
+  "permissions": ["tabs", "tabGroups", "storage", "offscreen"],
+  "host_permissions": ["<all_urls>"],
+  "background": {
+    "service_worker": "background.js",
+    "type": "module"
+  },
+  "options_page": "options.html",
+  "action": {
+    "default_title": "Focus Tab Groups",
+    "default_popup": "popup.html",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "32": "icons/icon32.png",
+      "48": "icons/icon48.png",
+      "128": "icons/icon128.png"
+    }
+  },
+  "icons": {
+    "16": "icons/icon16.png",
+    "32": "icons/icon32.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "content_security_policy": {
+    "extension_pages": "script-src 'self' 'wasm-unsafe-eval'; object-src 'self'"
+  },
+  "commands": {
+    "toggle-focus": {
+      "suggested_key": { "default": "Ctrl+Shift+F" },
+      "description": "Toggle Focus mode (collapse inactive groups)"
+    },
+    "organize-now": {
+      "suggested_key": { "default": "Ctrl+Shift+O" },
+      "description": "Organize all tabs into groups now"
+    }
+  }
+}

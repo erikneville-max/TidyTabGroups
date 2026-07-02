@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="stylesheet" href="popup.css" />
+  </head>
+  <body>
+    <header>
+      <div class="brand"><span class="logo">◎</span> Focus Tab Groups</div>
+      <button id="openOptions" class="icon-btn" title="Settings">⚙</button>
+    </header>
+
+    <!-- Organization Method -->
+    <div class="seg" id="methodSeg">
+      <button class="seg-pill" data-method="category"><span class="ic">📚</span>Category</button>
+      <button class="seg-pill" data-method="lastAccess"><span class="ic">🕘</span>Last access</button>
+      <button class="seg-pill" data-method="prediction"><span class="ic">🧠</span>Prediction</button>
+      <button class="seg-pill" data-method="az"><span class="ic">🔤</span>A-Z</button>
+    </div>
+
+    <!-- Primary actions -->
+    <button id="groupTabs" class="primary-big">
+      <span id="groupTabsTitle">⊞ Group My Tabs</span>
+      <span id="groupTabsSub" class="sub"></span>
+    </button>
+    <div class="btn-row">
+      <button id="findDupes" class="btn ghost">⧉ Find Duplicates ▾</button>
+      <button id="orgDomain" class="btn ghost">Organize by domain</button>
+    </div>
+    <div class="dup-options hidden" id="dupOptions">
+      <button class="btn ghost sm" data-mode="url">Exact URL <small>(keep diff. videos)</small></button>
+      <button class="btn ghost sm" data-mode="domain">Same site <small>(any repeat)</small></button>
+    </div>
+    <p class="result hidden" id="result"></p>
+    <p class="ai-hint hidden" id="aiHint"></p>
+
+    <section class="card groups-card">
+      <div class="section-head">
+        <h2>Tab Groups</h2>
+        <span id="groupsMeta" class="meta">Loading...</span>
+      </div>
+      <div id="groupList" class="group-list"></div>
+    </section>
+
+    <!-- Current Window -->
+    <section class="card">
+      <h2>Current Window</h2>
+      <label class="row">
+        <span>Enable Focus Tab Groups</span>
+        <input type="checkbox" id="enabled" />
+      </label>
+      <label class="row">
+        <span>Focus Mode</span>
+        <input type="checkbox" id="focusMode" />
+      </label>
+    </section>
+
+    <!-- Current Tab Group -->
+    <section class="card">
+      <h2>Current Tab Group</h2>
+      <label class="row">
+        <span id="keepLabel">Keep open</span>
+        <input type="checkbox" id="keepOpen" />
+      </label>
+    </section>
+
+    <footer>
+      <a href="#" id="undo" class="hidden accent">↶ Undo</a>
+      <a href="#" id="ungroup">Ungroup all</a>
+      <a href="#" id="resetCache">Reset names</a>
+      <a href="#" id="openOptions2">Settings…</a>
+    </footer>
+
+    <script src="popup.js"></script>
+  </body>
+</html>
